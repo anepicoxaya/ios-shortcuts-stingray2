@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>tap to start</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #start-screen {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    #start-text {
+      font-family: 'Orbitron', sans-serif;
+      color: #808080;
+      font-size: clamp(1.5rem, 5vw, 3rem);
+      letter-spacing: 0.25em;
+      text-align: center;
+      padding: 20px;
+      animation: pulse 2.5s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    #video-player {
+      display: none;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover; /* Use 'contain' if you don't want any edges cropped */
+      background-color: #000000;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="start-screen">
+    <div id="start-text">TAP TO START</div>
+  </div>
+
+  <!-- Ensure jump.mp4 is uploaded to the same root folder as index.html -->
+  <video id="video-player" src="jump.mp4" playsinline preload="auto"></video>
+
+  <script>
+    const startScreen = document.getElementById('start-screen');
+    const video = document.getElementById('video-player');
+
+    startScreen.addEventListener('click', () => {
+      // Hide start text and reveal video
+      startScreen.style.display = 'none';
+      video.style.display = 'block';
+
+      // Request fullscreen across different browsers/devices
+      const docEl = document.documentElement;
+      if (docEl.requestFullscreen) {
+        docEl.requestFullscreen().catch(() => {});
+      } else if (docEl.webkitRequestFullscreen) { /* Safari */
+        docEl.webkitRequestFullscreen();
+      } else if (video.webkitEnterFullscreen) { /* iOS Safari fallback */
+        video.webkitEnterFullscreen();
+      }
+
+      // Play video with audio
+      video.play().catch(err => console.error("Playback failed:", err));
+    });
+  </script>
+
+</body>
+</html>
