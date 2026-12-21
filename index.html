@@ -4,9 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>fnaf 2</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <script>
+    const fontLink = document.createElement('link');
+    fontLink.rel = 'stylesheet';
+    fontLink.href = 'https://' + 'fonts.' + 'googleapis.com' + '/css2?family=Orbitron:wght@700&display=swap';
+    document.head.appendChild(fontLink);
+  </script>
   
   <style>
     * {
@@ -38,6 +41,7 @@
 
     #start-text {
       font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
       color: #808080;
       font-size: clamp(1.5rem, 5vw, 3rem);
       letter-spacing: 0.25em;
@@ -55,7 +59,7 @@
       display: none;
       width: 100vw;
       height: 100vh;
-      object-fit: cover; /* Use 'contain' if you don't want any edges cropped */
+      object-fit: cover;
       background-color: #000000;
     }
   </style>
@@ -66,7 +70,6 @@
     <div id="start-text">tap to start</div>
   </div>
 
-  <!-- Ensure jump.mp4 is uploaded to the same root folder as index.html -->
   <video id="video-player" src="jump.mp4" playsinline preload="auto"></video>
 
   <script>
@@ -74,21 +77,18 @@
     const video = document.getElementById('video-player');
 
     startScreen.addEventListener('click', () => {
-      // Hide start text and reveal video
       startScreen.style.display = 'none';
       video.style.display = 'block';
 
-      // Request fullscreen across different browsers/devices
       const docEl = document.documentElement;
       if (docEl.requestFullscreen) {
         docEl.requestFullscreen().catch(() => {});
-      } else if (docEl.webkitRequestFullscreen) { /* Safari */
+      } else if (docEl.webkitRequestFullscreen) {
         docEl.webkitRequestFullscreen();
-      } else if (video.webkitEnterFullscreen) { /* iOS Safari fallback */
+      } else if (video.webkitEnterFullscreen) {
         video.webkitEnterFullscreen();
       }
 
-      // Play video with audio
       video.play().catch(err => console.error("Playback failed:", err));
     });
   </script>
